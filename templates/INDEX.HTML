@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinTrack AI – Turn Your Financial Goals Into Reality</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg-deep:       #080c10;
+    --bg-surface:    #0d1219;
+    --bg-card:       #111820;
+    --bg-card-hover: #151e28;
+    --border:        rgba(255,255,255,0.07);
+    --border-glow:   rgba(0,210,140,0.22);
+    --accent:        #00d28c;
+    --accent-dim:    #00a86e;
+    --accent-soft:   rgba(0,210,140,0.12);
+    --accent-glow:   rgba(0,210,140,0.08);
+    --text-primary:  #eef2f7;
+    --text-secondary:#8a97a8;
+    --text-muted:    #4e5d6c;
+    --white:         #ffffff;
+    --font-display:  'Syne', sans-serif;
+    --font-body:     'DM Sans', sans-serif;
+    --radius-sm:     8px;
+    --radius-md:     14px;
+    --radius-lg:     20px;
+    --radius-xl:     28px;
+    --shadow-card:   0 2px 24px rgba(0,0,0,0.5), 0 1px 3px rgba(0,0,0,0.3);
+    --shadow-glow:   0 0 40px rgba(0,210,140,0.08);
+    --transition:    all 0.26s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE TEXTURE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 0.6;
+  }
+
+  /* ─── GLOBAL GRID LINES (subtle) ─── */
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+    background-size: 72px 72px;
+    pointer-events: none; z-index: 0;
+  }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 28px;
+    position: relative; z-index: 1;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ──────────────────────────────
+     NAVBAR
+  ────────────────────────────── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(8,12,16,0.88);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+    max-width: 1180px; margin: 0 auto; padding: 0 28px;
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.25rem; font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .nav-logo-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+    flex-shrink: 0;
+  }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 4px;
+    list-style: none;
+  }
+
+  .nav-links li a {
+    font-size: 0.875rem; font-weight: 500;
+    color: var(--text-secondary);
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+  }
+
+  .nav-links li a:hover { color: var(--text-primary); background: rgba(255,255,255,0.05); }
+
+  .btn-nav-login {
+    font-size: 0.875rem; font-weight: 500;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border) !important;
+    padding: 7px 18px !important;
+    border-radius: 9px !important;
+    background: rgba(255,255,255,0.04) !important;
+  }
+
+  .btn-nav-login:hover {
+    border-color: rgba(255,255,255,0.18) !important;
+    background: rgba(255,255,255,0.08) !important;
+    color: var(--white) !important;
+  }
+
+  .btn-nav-signup {
+    font-size: 0.875rem; font-weight: 600 !important;
+    color: var(--bg-deep) !important;
+    background: var(--accent) !important;
+    padding: 7px 20px !important;
+    border-radius: 9px !important;
+    border: none !important;
+    box-shadow: 0 0 20px rgba(0,210,140,0.25);
+    transition: var(--transition) !important;
+  }
+
+  .btn-nav-signup:hover {
+    background: #00e89b !important;
+    box-shadow: 0 0 28px rgba(0,210,140,0.4) !important;
+    transform: translateY(-1px);
+  }
+
+  .nav-mobile-toggle {
+    display: none;
+    background: none; border: none;
+    cursor: pointer; padding: 4px;
+    flex-direction: column; gap: 5px;
+  }
+
+  .nav-mobile-toggle span {
+    display: block; width: 22px; height: 2px;
+    background: var(--text-secondary);
+    border-radius: 2px;
+    transition: var(--transition);
+  }
+
+  /* ──────────────────────────────
+     HERO
+  ────────────────────────────── */
+  .hero {
+    position: relative;
+    padding: 120px 0 100px;
+    overflow: hidden;
+  }
+
+  /* Ambient glow blobs */
+  .hero-glow-1 {
+    position: absolute; top: -120px; left: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(0,210,140,0.09) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-glow-2 {
+    position: absolute; top: 60px; right: -160px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,100,200,0.07) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,210,140,0.1);
+    border: 1px solid rgba(0,210,140,0.25);
+    color: var(--accent);
+    font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+
+  .hero-badge-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+
+  .hero-headline {
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+
+  .hero-headline .hl-accent {
+    background: linear-gradient(135deg, var(--accent) 0%, #00f5b0 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 1.1rem; font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 36px;
+  }
+
+  .hero-pills {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-bottom: 44px;
+  }
+
+  .hero-pill {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 0.82rem; font-weight: 500;
+    color: var(--text-secondary);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    padding: 5px 13px;
+    border-radius: 100px;
+  }
+
+  .hero-pill-icon {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .hero-cta-group {
+    display: flex; align-items: center; gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent);
+    color: var(--bg-deep);
+    font-family: var(--font-body);
+    font-size: 0.95rem; font-weight: 700;
+    padding: 14px 28px;
+    border-radius: var(--radius-md);
+    border: none; cursor: pointer;
+    box-shadow: 0 0 30px rgba(0,210,140,0.28), 0 4px 16px rgba(0,0,0,0.3);
+    transition: var(--transition);
+    text-decoration: none;
+  }
+
+  .btn-primary:hover {
+    background: #00e89b;
+    box-shadow: 0 0 42px rgba(0,210,140,0.42), 0 8px 24px rgba(0,0,0,0.4);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 0.95rem; font-weight: 500;
+    padding: 13px 24px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+  }
+
+  .btn-secondary:hover {
+    border-color: rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.05);
+    color: var(--white);
+    transform: translateY(-1px);
+  }
+
+  /* ── DASHBOARD MOCK ── */
+  .hero-visual {
+    position: relative;
+  }
+
+  .dashboard-card {
+    background: linear-gradient(145deg, #131d27 0%, #0f1820 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 28px;
+    box-shadow: var(--shadow-card), 0 0 60px rgba(0,0,0,0.6);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .dashboard-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,210,140,0.4), transparent);
+  }
+
+  .dash-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .dash-title {
+    font-family: var(--font-display);
+    font-size: 0.95rem; font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .dash-status {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 0.72rem; font-weight: 600;
+    color: var(--accent);
+    background: rgba(0,210,140,0.1);
+    border: 1px solid rgba(0,210,140,0.2);
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+
+  .dash-status-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse-dot 1.8s ease-in-out infinite;
+  }
+
+  /* Goal card within dash */
+  .goal-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+
+  .goal-item-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .goal-item-name {
+    font-size: 0.83rem; font-weight: 600;
+    color: var(--text-primary);
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .goal-icon {
+    width: 26px; height: 26px;
+    border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+  }
+
+  .goal-icon.car  { background: rgba(255,180,0,0.15); }
+  .goal-icon.house{ background: rgba(0,150,255,0.15); }
+  .goal-icon.fund { background: rgba(0,210,140,0.12); }
+
+  .goal-pct {
+    font-size: 0.78rem; font-weight: 700;
+    color: var(--accent);
+  }
+
+  .progress-track {
+    height: 4px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 100px;
+    background: linear-gradient(90deg, var(--accent-dim), var(--accent));
+    box-shadow: 0 0 6px rgba(0,210,140,0.4);
+    transition: width 1.2s ease;
+  }
+
+  .goal-amounts {
+    display: flex; justify-content: space-between;
+    margin-top: 7px;
+    font-size: 0.72rem; color: var(--text-muted);
+  }
+
+  /* Trend mini chart */
+  .dash-trend {
+    margin-top: 18px;
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: var(--radius-md);
+    padding: 14px 18px;
+  }
+
+  .dash-trend-label {
+    font-size: 0.72rem; font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.07em;
+    margin-bottom: 12px;
+  }
+
+  .mini-bars {
+    display: flex; align-items: flex-end; gap: 5px; height: 44px;
+  }
+
+  .mini-bar {
+    flex: 1;
+    background: rgba(0,210,140,0.2);
+    border-radius: 3px 3px 0 0;
+    transition: var(--transition);
+    position: relative;
+  }
+
+  .mini-bar.active {
+    background: var(--accent);
+    box-shadow: 0 0 8px rgba(0,210,140,0.4);
+  }
+
+  /* AI tip */
+  .dash-ai-tip {
+    margin-top: 14px;
+    display: flex; align-items: flex-start; gap: 12px;
+    background: rgba(0,210,140,0.06);
+    border: 1px solid rgba(0,210,140,0.14);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+  }
+
+  .ai-tip-icon {
+    width: 28px; height: 28px; flex-shrink: 0;
+    background: rgba(0,210,140,0.15);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem;
+  }
+
+  .ai-tip-text {
+    font-size: 0.78rem; line-height: 1.5;
+    color: var(--text-secondary);
+  }
+
+  .ai-tip-text strong { color: var(--accent); font-weight: 600; }
+
+  /* Floating mini cards */
+  .float-stat {
+    position: absolute;
+    background: linear-gradient(135deg, #151f2b, #111820);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  }
+
+  .float-stat-1 {
+    top: -20px; right: -20px;
+    min-width: 120px;
+  }
+
+  .float-stat-2 {
+    bottom: -16px; left: -20px;
+    min-width: 140px;
+  }
+
+  .float-stat-value {
+    font-family: var(--font-display);
+    font-size: 1.15rem; font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .float-stat-label {
+    font-size: 0.7rem; color: var(--text-muted);
+    margin-top: 3px;
+  }
+
+  /* ──────────────────────────────
+     TRUST STRIP
+  ────────────────────────────── */
+  .trust-strip {
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.015);
+  }
+
+  .trust-inner {
+    display: flex; align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+
+  .trust-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 36px;
+    font-size: 0.82rem; font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    position: relative;
+  }
+
+  .trust-item + .trust-item::before {
+    content: '';
+    position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+    height: 20px; width: 1px;
+    background: var(--border);
+  }
+
+  .trust-item-icon {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* ──────────────────────────────
+     SECTION SHARED
+  ────────────────────────────── */
+  section { position: relative; z-index: 1; }
+
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .section-label-line {
+    width: 28px; height: 1px;
+    background: var(--accent);
+    opacity: 0.5;
+  }
+
+  .section-heading {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 2.9rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 1.05rem; font-weight: 300;
+    color: var(--text-secondary);
+    max-width: 540px;
+    line-height: 1.7;
+  }
+
+  /* ──────────────────────────────
+     FEATURES
+  ────────────────────────────── */
+  .features {
+    padding: 112px 0;
+  }
+
+  .features-top {
+    text-align: center; margin-bottom: 68px;
+  }
+
+  .features-top .section-label { justify-content: center; }
+  .features-top .section-sub { margin: 0 auto; }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .feature-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 36px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition);
+    cursor: default;
+  }
+
+  .feature-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    border-radius: var(--radius-lg);
+    background: radial-gradient(ellipse at top left, rgba(0,210,140,0.05) 0%, transparent 60%);
+    opacity: 0;
+    transition: var(--transition);
+  }
+
+  .feature-card:hover {
+    border-color: var(--border-glow);
+    background: var(--bg-card-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,210,140,0.08);
+  }
+
+  .feature-card:hover::before { opacity: 1; }
+
+  .feature-num {
+    font-family: var(--font-display);
+    font-size: 0.72rem; font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .feature-icon-wrap {
+    width: 48px; height: 48px;
+    background: rgba(0,210,140,0.1);
+    border: 1px solid rgba(0,210,140,0.2);
+    border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 22px;
+    transition: var(--transition);
+  }
+
+  .feature-card:hover .feature-icon-wrap {
+    background: rgba(0,210,140,0.16);
+    box-shadow: 0 0 20px rgba(0,210,140,0.15);
+  }
+
+  .feature-title {
+    font-family: var(--font-display);
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+
+  .feature-desc {
+    font-size: 0.9rem; line-height: 1.65;
+    color: var(--text-secondary);
+  }
+
+  /* ──────────────────────────────
+     HOW IT WORKS
+  ────────────────────────────── */
+  .how {
+    padding: 100px 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(0,210,140,0.02) 50%, transparent 100%);
+  }
+
+  .how-top {
+    text-align: center; margin-bottom: 72px;
+  }
+
+  .how-top .section-label { justify-content: center; }
+  .how-top .section-sub { margin: 0 auto; }
+
+  .how-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    position: relative;
+  }
+
+  .how-steps::before {
+    content: '';
+    position: absolute;
+    top: 36px; left: calc(16.66% + 20px); right: calc(16.66% + 20px);
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent) 0%, rgba(0,210,140,0.3) 50%, var(--accent) 100%);
+    opacity: 0.3;
+  }
+
+  .step-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 36px 28px;
+    text-align: center;
+    transition: var(--transition);
+  }
+
+  .step-card:hover {
+    border-color: var(--border-glow);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .step-num-wrap {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: rgba(0,210,140,0.08);
+    border: 1px solid rgba(0,210,140,0.25);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 22px;
+  }
+
+  .step-num {
+    font-family: var(--font-display);
+    font-size: 1.1rem; font-weight: 800;
+    color: var(--accent);
+  }
+
+  .step-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+
+  .step-desc {
+    font-size: 0.88rem; line-height: 1.65;
+    color: var(--text-secondary);
+  }
+
+  /* ──────────────────────────────
+     WHY FINTRACK
+  ────────────────────────────── */
+  .why {
+    padding: 100px 0;
+  }
+
+  .why-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .why-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .stat-block {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 26px 22px;
+    transition: var(--transition);
+  }
+
+  .stat-block:hover {
+    border-color: var(--border-glow);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .stat-value {
+    font-family: var(--font-display);
+    font-size: 2.2rem; font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 0.83rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+
+  .why-quote {
+    margin-top: 24px;
+    background: rgba(0,210,140,0.05);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    padding: 18px 22px;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    font-style: italic;
+  }
+
+  /* ──────────────────────────────
+     GOAL SHOWCASE
+  ────────────────────────────── */
+  .showcase {
+    padding: 100px 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(0,30,20,0.3) 50%, transparent 100%);
+  }
+
+  .showcase-top {
+    text-align: center; margin-bottom: 64px;
+  }
+
+  .showcase-top .section-label { justify-content: center; }
+  .showcase-top .section-sub { margin: 0 auto; }
+
+  .goals-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .goal-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 26px 24px;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .goal-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-dim));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .goal-card:hover {
+    border-color: var(--border-glow);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+
+  .goal-card:hover::after { transform: scaleX(1); }
+
+  .goal-card-emoji {
+    font-size: 1.6rem; margin-bottom: 14px;
+    display: block;
+  }
+
+  .goal-card-title {
+    font-family: var(--font-display);
+    font-size: 1rem; font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .goal-card-target {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  .goal-card-progress-wrap {
+    margin-bottom: 10px;
+  }
+
+  .goal-card-track {
+    height: 5px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 100px;
+    overflow: hidden;
+    margin-bottom: 7px;
+  }
+
+  .goal-card-fill {
+    height: 100%;
+    border-radius: 100px;
+    background: linear-gradient(90deg, var(--accent-dim), var(--accent));
+    box-shadow: 0 0 8px rgba(0,210,140,0.35);
+  }
+
+  .goal-card-meta {
+    display: flex; justify-content: space-between;
+    font-size: 0.73rem;
+    color: var(--text-muted);
+  }
+
+  .goal-card-meta .pct { color: var(--accent); font-weight: 700; }
+
+  /* ──────────────────────────────
+     CTA
+  ────────────────────────────── */
+  .cta-section {
+    padding: 100px 0;
+  }
+
+  .cta-box {
+    background: linear-gradient(135deg, #0e1c14 0%, #0d1820 100%);
+    border: 1px solid rgba(0,210,140,0.18);
+    border-radius: 28px;
+    padding: 80px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 80px rgba(0,0,0,0.5), inset 0 0 60px rgba(0,210,140,0.03);
+  }
+
+  .cta-box::before {
+    content: '';
+    position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+    width: 300px; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,210,140,0.6), transparent);
+  }
+
+  .cta-glow {
+    position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 400px;
+    background: radial-gradient(ellipse, rgba(0,210,140,0.07) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .cta-box .section-heading {
+    max-width: 580px; margin: 0 auto 18px;
+  }
+
+  .cta-box .section-sub {
+    margin: 0 auto 42px;
+    text-align: center;
+  }
+
+  .cta-buttons {
+    display: flex; align-items: center; justify-content: center;
+    gap: 14px; flex-wrap: wrap;
+  }
+
+  /* ──────────────────────────────
+     FOOTER
+  ────────────────────────────── */
+  footer {
+    border-top: 1px solid var(--border);
+    background: rgba(255,255,255,0.01);
+    padding: 52px 0 36px;
+  }
+
+  .footer-inner {
+    display: flex; align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 32px;
+    margin-bottom: 44px;
+  }
+
+  .footer-brand {}
+
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.15rem; font-weight: 800;
+    color: var(--white);
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
+  }
+
+  .footer-tagline {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    max-width: 220px;
+    line-height: 1.5;
+  }
+
+  .footer-nav {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    list-style: none;
+  }
+
+  .footer-nav li a {
+    font-size: 0.85rem; font-weight: 500;
+    color: var(--text-secondary);
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: var(--transition);
+  }
+
+  .footer-nav li a:hover {
+    color: var(--text-primary);
+    background: rgba(255,255,255,0.05);
+  }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+
+  .footer-copy {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .footer-badge {
+    font-size: 0.73rem; font-weight: 600;
+    color: var(--text-muted);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    padding: 4px 12px;
+    border-radius: 100px;
+  }
+
+  /* ──────────────────────────────
+     RESPONSIVE
+  ────────────────────────────── */
+  @media (max-width: 960px) {
+    .hero-inner {
+      grid-template-columns: 1fr;
+      gap: 60px;
+    }
+
+    .hero-sub { max-width: none; }
+
+    .float-stat-1, .float-stat-2 { display: none; }
+
+    .features-grid { grid-template-columns: 1fr; }
+
+    .how-steps {
+      grid-template-columns: 1fr;
+    }
+
+    .how-steps::before { display: none; }
+
+    .why-inner {
+      grid-template-columns: 1fr;
+      gap: 52px;
+    }
+
+    .goals-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cta-box { padding: 56px 32px; }
+  }
+
+  @media (max-width: 640px) {
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      position: absolute; top: 64px; left: 0; right: 0;
+      background: rgba(8,12,16,0.97);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px 20px;
+      gap: 4px;
+    }
+
+    .nav-links.open { display: flex; }
+    .nav-links li a { display: block; padding: 9px 14px; }
+    .nav-mobile-toggle { display: flex; }
+
+    nav { position: sticky; }
+
+    .hero { padding: 80px 0 72px; }
+
+    .hero-headline { font-size: 2.2rem; }
+
+    .trust-item { padding: 10px 16px; }
+
+    .features-grid { gap: 14px; }
+    .feature-card { padding: 28px 22px; }
+
+    .goals-grid { grid-template-columns: 1fr; }
+
+    .cta-box { padding: 44px 24px; }
+
+    .footer-inner { flex-direction: column; }
+
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
+
+    .why-stats { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ━━━━━━━━━ NAVBAR ━━━━━━━━━ -->
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <span class="nav-logo-dot"></span>
+      FinTrack AI
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Home</a></li>
+      <li><a href="/features">Features</a></li>
+      <li><a href="/goals">Goals</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact Us</a></li>
+      <li><a href="/privacy">Privacy Policy</a></li>
+      <li><a href="/login" class="btn-nav-login">Login</a></li>
+      <li><a href="/signup" class="btn-nav-signup">Sign Up</a></li>
+    </ul>
+
+    <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ━━━━━━━━━ HERO ━━━━━━━━━ -->
+<section class="hero">
+  <div class="hero-glow-1"></div>
+  <div class="hero-glow-2"></div>
+  <div class="container">
+    <div class="hero-inner">
+
+      <!-- Left: Copy -->
+      <div class="hero-copy">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          AI-Powered Finance Platform
+        </div>
+
+        <h1 class="hero-headline">
+          Turn Your Financial<br>
+          Goals Into <span class="hl-accent">Reality</span>
+        </h1>
+
+        <p class="hero-sub">
+          A powerful AI-driven finance management platform that helps you plan, track, and achieve savings goals with clarity, discipline, and smart insights.
+        </p>
+
+        <div class="hero-pills">
+          <div class="hero-pill"><span class="hero-pill-icon"></span>Set a goal</div>
+          <div class="hero-pill"><span class="hero-pill-icon"></span>Track progress</div>
+          <div class="hero-pill"><span class="hero-pill-icon"></span>Optimize habits</div>
+          <div class="hero-pill"><span class="hero-pill-icon"></span>Achieve milestones faster</div>
+        </div>
+
+        <div class="hero-cta-group">
+          <a href="/signup" class="btn-primary">
+            Start Saving Smarter
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="/login" class="btn-secondary">Login</a>
+        </div>
+      </div>
+
+      <!-- Right: Dashboard Mock -->
+      <div class="hero-visual">
+        <div class="float-stat float-stat-1">
+          <div class="float-stat-value">₹2.4L</div>
+          <div class="float-stat-label">Saved this year</div>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="dash-header">
+            <div class="dash-title">My Goals Overview</div>
+            <div class="dash-status">
+              <span class="dash-status-dot"></span>
+              Live
+            </div>
+          </div>
+
+          <!-- Goal 1 -->
+          <div class="goal-item">
+            <div class="goal-item-header">
+              <div class="goal-item-name">
+                <div class="goal-icon car">🚗</div>
+                Buy a Car
+              </div>
+              <div class="goal-pct">68%</div>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:68%"></div>
+            </div>
+            <div class="goal-amounts">
+              <span>₹3,40,000 saved</span>
+              <span>Target: ₹5,00,000</span>
+            </div>
+          </div>
+
+          <!-- Goal 2 -->
+          <div class="goal-item">
+            <div class="goal-item-header">
+              <div class="goal-item-name">
+                <div class="goal-icon house">🏠</div>
+                House Down Payment
+              </div>
+              <div class="goal-pct">34%</div>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:34%"></div>
+            </div>
+            <div class="goal-amounts">
+              <span>₹5,10,000 saved</span>
+              <span>Target: ₹15,00,000</span>
+            </div>
+          </div>
+
+          <!-- Goal 3 -->
+          <div class="goal-item">
+            <div class="goal-item-header">
+              <div class="goal-item-name">
+                <div class="goal-icon fund">🛡️</div>
+                Emergency Fund
+              </div>
+              <div class="goal-pct">91%</div>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:91%"></div>
+            </div>
+            <div class="goal-amounts">
+              <span>₹1,82,000 saved</span>
+              <span>Target: ₹2,00,000</span>
+            </div>
+          </div>
+
+          <!-- Trend chart -->
+          <div class="dash-trend">
+            <div class="dash-trend-label">Monthly Savings — 2025</div>
+            <div class="mini-bars">
+              <div class="mini-bar" style="height:42%"></div>
+              <div class="mini-bar" style="height:58%"></div>
+              <div class="mini-bar" style="height:46%"></div>
+              <div class="mini-bar" style="height:70%"></div>
+              <div class="mini-bar" style="height:62%"></div>
+              <div class="mini-bar" style="height:80%"></div>
+              <div class="mini-bar active" style="height:96%"></div>
+            </div>
+          </div>
+
+          <!-- AI Tip -->
+          <div class="dash-ai-tip">
+            <div class="ai-tip-icon">✦</div>
+            <div class="ai-tip-text">
+              <strong>AI Insight:</strong> Reducing dining-out by 20% can help you reach your car goal <strong>6 weeks earlier</strong>.
+            </div>
+          </div>
+        </div>
+
+        <div class="float-stat float-stat-2">
+          <div class="float-stat-value">+₹12,400</div>
+          <div class="float-stat-label">Saved vs last month</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━ TRUST STRIP ━━━━━━━━━ -->
+<div class="trust-strip">
+  <div class="container">
+    <div class="trust-inner">
+      <div class="trust-item"><span class="trust-item-icon"></span>AI-Powered Goal Tracking</div>
+      <div class="trust-item"><span class="trust-item-icon"></span>Smart Savings Insights</div>
+      <div class="trust-item"><span class="trust-item-icon"></span>Progress You Can See</div>
+      <div class="trust-item"><span class="trust-item-icon"></span>Built for Real Financial Discipline</div>
+    </div>
+  </div>
+</div>
+
+<!-- ━━━━━━━━━ FEATURES ━━━━━━━━━ -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="features-top">
+      <div class="section-label"><span class="section-label-line"></span>Features<span class="section-label-line"></span></div>
+      <h2 class="section-heading">Everything you need to reach<br>your financial targets</h2>
+      <p class="section-sub">FinTrack AI brings together goal planning, progress visibility, and AI intelligence in one cohesive experience.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-num">01</div>
+        <div class="feature-icon-wrap">🎯</div>
+        <div class="feature-title">Smart Goal Planning</div>
+        <p class="feature-desc">Set specific, time-bound savings goals for anything that matters — a car, house, education, gadgets, travel, or a rock-solid emergency fund. Define your target and timeline in minutes.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-num">02</div>
+        <div class="feature-icon-wrap">📈</div>
+        <div class="feature-title">Real-Time Progress Tracking</div>
+        <p class="feature-desc">Monitor exactly how close you are to each target with visual progress indicators, milestone markers, and clean data that keeps you motivated and accountable every single day.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-num">03</div>
+        <div class="feature-icon-wrap">✦</div>
+        <div class="feature-title">AI Financial Insights</div>
+        <p class="feature-desc">Receive personalized, context-aware suggestions tailored to your spending behavior. Our AI analyzes your patterns and tells you exactly where to optimize to reach goals faster.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-num">04</div>
+        <div class="feature-icon-wrap">👁️</div>
+        <div class="feature-title">Expense & Savings Visibility</div>
+        <p class="feature-desc">Understand where every rupee goes. Get a clear, categorized view of your spending and discover how much you can realistically redirect toward the goals that matter most to you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━ HOW IT WORKS ━━━━━━━━━ -->
+<section class="how">
+  <div class="container">
+    <div class="how-top">
+      <div class="section-label"><span class="section-label-line"></span>How it Works<span class="section-label-line"></span></div>
+      <h2 class="section-heading">Three steps to financial clarity</h2>
+      <p class="section-sub">A simple, powerful process that turns your financial ambitions into measurable, trackable, achievable outcomes.</p>
+    </div>
+
+    <div class="how-steps">
+      <div class="step-card">
+        <div class="step-num-wrap"><div class="step-num">01</div></div>
+        <div class="step-title">Set Your Goal</div>
+        <p class="step-desc">Choose what you want to achieve and define your target amount and time horizon. Whether it's ₹50K or ₹50L, FinTrack AI helps you map it out precisely.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num-wrap"><div class="step-num">02</div></div>
+        <div class="step-title">Track Every Move</div>
+        <p class="step-desc">Monitor savings, spending, and progress through a clean and intelligent interface. See what's working, what's not, and stay aware of your financial position at all times.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num-wrap"><div class="step-num">03</div></div>
+        <div class="step-title">Reach It Faster with AI</div>
+        <p class="step-desc">Use AI-backed suggestions and consistent tracking to stay on course and hit your goal confidently — often ahead of your original schedule.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━ WHY FINTRACK ━━━━━━━━━ -->
+<section class="why">
+  <div class="container">
+    <div class="why-inner">
+      <div class="why-copy">
+        <div class="section-label"><span class="section-label-line"></span>Why FinTrack AI</div>
+        <h2 class="section-heading">Because financial goals need more than motivation.</h2>
+        <p class="section-sub" style="margin-bottom:24px;">Most people start saving with excitement and intention. But without structure, visibility, and consistent discipline, that excitement fades. Goals slip. Progress becomes invisible. And eventually, the goal is quietly abandoned.</p>
+        <p style="font-size:0.95rem; color:var(--text-secondary); line-height:1.7; margin-bottom:20px;">FinTrack AI solves this by giving you exactly what's missing — clarity on your progress, a measurable path forward, and intelligent, personalized guidance that adapts to your actual financial behavior. Not generic advice. Real, actionable insight.</p>
+        <div class="why-quote">
+          "Most financial apps show you data. FinTrack AI shows you the way — turning raw numbers into a clear, motivating picture of where you're going."
+        </div>
+      </div>
+
+      <div class="why-visual">
+        <div class="why-stats">
+          <div class="stat-block">
+            <div class="stat-value">3×</div>
+            <div class="stat-label">Higher goal completion rate vs manual tracking</div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-value">40%</div>
+            <div class="stat-label">Average improvement in savings rate within 3 months</div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-value">₹0</div>
+            <div class="stat-label">Cost to start tracking your first savings goal</div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-value">AI</div>
+            <div class="stat-label">Personalized suggestions powered by your own spending data</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━ GOAL SHOWCASE ━━━━━━━━━ -->
+<section class="showcase">
+  <div class="container">
+    <div class="showcase-top">
+      <div class="section-label"><span class="section-label-line"></span>Goal Examples<span class="section-label-line"></span></div>
+      <h2 class="section-heading">Track any goal that matters to you</h2>
+      <p class="section-sub">From everyday essentials to life-changing milestones — FinTrack AI keeps every goal measurable and on track.</p>
+    </div>
+
+    <div class="goals-grid">
+      <div class="goal-card">
+        <span class="goal-card-emoji">🚗</span>
+        <div class="goal-card-title">Buy a Car</div>
+        <div class="goal-card-target">Target: ₹5,00,000</div>
+        <div class="goal-card-progress-wrap">
+          <div class="goal-card-track"><div class="goal-card-fill" style="width:68%"></div></div>
+          <div class="goal-card-meta">
+            <span>₹3,40,000 saved</span>
+            <span class="pct">68%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="goal-card">
+        <span class="goal-card-emoji">🏠</span>
+        <div class="goal-card-title">Buy a House</div>
+        <div class="goal-card-target">Target: ₹15,00,000</div>
+        <div class="goal-card-progress-wrap">
+          <div class="goal-card-track"><div class="goal-card-fill" style="width:34%"></div></div>
+          <div class="goal-card-meta">
+            <span>₹5,10,000 saved</span>
+            <span class="pct">34%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="goal-card">
+        <span class="goal-card-emoji">🛡️</span>
+        <div class="goal-card-title">Emergency Fund</div>
+        <div class="goal-card-target">Target: ₹2,00,000</div>
+        <div class="goal-card-progress-wrap">
+          <div class="goal-card-track"><div class="goal-card-fill" style="width:91%"></div></div>
+          <div class="goal-card-meta">
+            <span>₹1,82,000 saved</span>
+            <span class="pct">91%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="goal-card">
+        <span class="goal-card-emoji">✈️</span>
+        <div class="goal-card-title">Dream Vacation</div>
+        <div class="goal-card-target">Target: ₹1,20,000</div>
+        <div class="goal-card-progress-wrap">
+          <div class="goal-card-track"><div class="goal-card-fill" style="width:55%"></div></div>
+          <div class="goal-card-meta">
+            <span>₹66,000 saved</span>
+            <span class="pct">55%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="goal-card">
+        <span class="goal-card-emoji">💻</span>
+        <div class="goal-card-title">New Laptop</div>
+        <div class="goal-card-target">Target: ₹95,000</div>
+        <div class="goal-card-progress-wrap">
+          <div class="goal-card-track"><div class="goal-card-fill" style="width:78%"></div></div>
+          <div class="goal-card-meta">
+            <span>₹74,100 saved</span>
+            <span class="pct">78%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="goal-card">
+        <span class="goal-card-emoji">🎓</span>
+        <div class="goal-card-title">Higher Education</div>
+        <div class="goal-card-target">Target: ₹8,00,000</div>
+        <div class="goal-card-progress-wrap">
+          <div class="goal-card-track"><div class="goal-card-fill" style="width:22%"></div></div>
+          <div class="goal-card-meta">
+            <span>₹1,76,000 saved</span>
+            <span class="pct">22%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━ CTA ━━━━━━━━━ -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-box">
+      <div class="cta-glow"></div>
+      <div class="section-label" style="justify-content:center;margin-bottom:20px;"><span class="section-label-line"></span>Get Started Today<span class="section-label-line"></span></div>
+      <h2 class="section-heading">Start Building the Future You Want</h2>
+      <p class="section-sub">Create your first savings goal, track progress intelligently, and let AI guide your financial journey — one clear step at a time.</p>
+      <div class="cta-buttons">
+        <a href="/signup" class="btn-primary">
+          Create Your Account
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="/features" class="btn-secondary">Explore Features</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━ FOOTER ━━━━━━━━━ -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <span class="nav-logo-dot"></span>
+          FinTrack AI
+        </div>
+        <p class="footer-tagline">AI-powered finance for people who take their goals seriously.</p>
+      </div>
+
+      <ul class="footer-nav">
+        <li><a href="/">Home</a></li>
+        <li><a href="/features">Features</a></li>
+        <li><a href="/goals">Goals</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/login">Login</a></li>
+        <li><a href="/signup">Sign Up</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 FinTrack AI. All rights reserved.</div>
+      <div class="footer-badge">Built with AI Intelligence ✦</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('mobileToggle');
+  const nav = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => nav.classList.toggle('open'));
+</script>
+</body>
+</html>
